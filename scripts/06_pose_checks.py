@@ -21,6 +21,13 @@ out["head_check"] = {"n": len(gs), "beaten_if_in_view": float(gs.loc[gs["in_view
 o = pd.read_parquet(cfg.WORK_DIR / "pose_orientations.parquet")
 s = pd.read_parquet(cfg.WORK_DIR / "gravity_samples.parquet")
 out["head_coverage"] = float(o["head_deg"].notna().mean())
+lp = pd.read_parquet(cfg.WORK_DIR / "lean_pairs.parquet").drop_duplicates(["match_id", "frame", "defender_id"]).dropna(subset=["head_off_ball"])
+edges = list(range(0, 181, 15))
+hist = pd.cut(lp["head_off_ball"], edges, include_lowest=True).value_counts(normalize=True, sort=False)
+out["defender_gaze"] = {"defender_frames": len(lp), "median_head_off_ball": float(lp["head_off_ball"].median()),
+                        "share_within_30": float((lp["head_off_ball"] <= 30).mean()), "share_within_60": float((lp["head_off_ball"] <= 60).mean()),
+                        "share_beyond_90": float((lp["head_off_ball"] > 90).mean()),
+                        "histogram": [{"lo": int(a.left if a.left > 0 else 0), "hi": int(a.right), "share": float(v)} for a, v in hist.items()]}
 pr = pd.read_parquet(cfg.WORK_DIR / "lean_pairs.parquet").merge(
     s[["match_id", "frame", "player_id", "pos", "x", "y", "dist_ball", "on_ball", "interior", "gravity_teammates", "phase_type"]], on=["match_id", "frame", "player_id"])
 d = pr[pr["att_off_ball"].between(20, 120) & (pr["head_off_ball"] > 10)].copy()
@@ -43,6 +50,7 @@ mm = pl.merge(obr, on="player_id")
 mm = mm[mm["performance_count"] >= 5]
 out["attention_player"]["season"] = {c: stats.spearman(mm["attention"], mm[c]) for c in ("behindrun_count_p30tip", "offballrun_count_targeted_p30tip", "offballrun_count_received_p30tip", "offballrun_count_shotwithin10s_p30tip")}
 _common.save_json(out, "pose_checks.json")
+print("defender gaze", {k: round(v, 3) for k, v in out["defender_gaze"].items() if k != "histogram"})
 print("runs with marker head", len(h0), "| angle corr", round(out["tracking_vs_pose_angle_corr"], 3))
 for b in out["in_view_by_band"]:
     print(f"  in view {b['band']}: {b['rate']:.3f} (n={b['n']})")

@@ -134,6 +134,146 @@
       "converged": true
     }
   },
+  "depth_lead": {
+    "median_by_band": [
+      {
+        "band": "0-45\u00b0",
+        "depth_lead": 2.694999999999998
+      },
+      {
+        "band": "45-90\u00b0",
+        "depth_lead": 3.469999999999999
+      },
+      {
+        "band": "90-135\u00b0",
+        "depth_lead": 2.6500000000000004
+      },
+      {
+        "band": "135-180\u00b0",
+        "depth_lead": 2.039999999999999
+      }
+    ],
+    "blind_plus_depth_lead": {
+      "n": 6329,
+      "odds_ratio": 1.149943987379776,
+      "ci_low": 0.9876471660238814,
+      "ci_high": 1.3389105133917059,
+      "p": 0.07188605892917348,
+      "lr": 3.236155195398169,
+      "converged": true
+    },
+    "blind_plus_log_depth_lead": {
+      "n": 6329,
+      "odds_ratio": 1.2621375282901832,
+      "ci_low": 1.0845924789778174,
+      "ci_high": 1.4687462537263583,
+      "p": 0.002614205013409957,
+      "lr": 9.050481072054936,
+      "converged": true
+    },
+    "blind_plus_depth_lead_bins": {
+      "n": 6329,
+      "odds_ratio": 1.1647047189131097,
+      "ci_low": 0.9996981774819302,
+      "ci_high": 1.3569466393100285,
+      "p": 0.05045441728077011,
+      "lr": 3.8222659470975486,
+      "converged": true
+    },
+    "angle_per_45deg_plus_depth_lead": {
+      "n": 6329,
+      "odds_ratio": 1.0155916816534347,
+      "ci_low": 0.9492857638309454,
+      "ci_high": 1.0865289495980834,
+      "p": 0.6533428541388537,
+      "lr": 0.20174757023596612,
+      "converged": true
+    },
+    "within_depth_bands": [
+      {
+        "band": "0-1 m",
+        "blind_rate": 0.6188436830835118,
+        "n_blind": 467,
+        "other_rate": 0.5251677852348994,
+        "n_other": 596
+      },
+      {
+        "band": "1-2 m",
+        "blind_rate": 0.4004237288135593,
+        "n_blind": 472,
+        "other_rate": 0.3469119579500657,
+        "n_other": 761
+      },
+      {
+        "band": "2-4 m",
+        "blind_rate": 0.2967409948542024,
+        "n_blind": 583,
+        "other_rate": 0.208298755186722,
+        "n_other": 1205
+      },
+      {
+        "band": "4-100 m",
+        "blind_rate": 0.16253869969040247,
+        "n_blind": 646,
+        "other_rate": 0.08380237648530331,
+        "n_other": 1599
+      }
+    ],
+    "depth_lost_ols": {
+      "blind_coef_m": 0.04583326886950923,
+      "p": 0.6441129552288878
+    }
+  },
+  "dip_check": [
+    {
+      "band": "0-45\u00b0",
+      "short_run": false,
+      "rate": 0.46971201588877853,
+      "n": 1007
+    },
+    {
+      "band": "0-45\u00b0",
+      "short_run": true,
+      "rate": 0.1053941908713693,
+      "n": 1205
+    },
+    {
+      "band": "45-90\u00b0",
+      "short_run": false,
+      "rate": 0.3337349397590361,
+      "n": 830
+    },
+    {
+      "band": "45-90\u00b0",
+      "short_run": true,
+      "rate": 0.07596067917783736,
+      "n": 1119
+    },
+    {
+      "band": "90-135\u00b0",
+      "short_run": false,
+      "rate": 0.44060773480662985,
+      "n": 724
+    },
+    {
+      "band": "90-135\u00b0",
+      "short_run": true,
+      "rate": 0.16024653312788906,
+      "n": 649
+    },
+    {
+      "band": "135-180\u00b0",
+      "short_run": false,
+      "rate": 0.5581947743467933,
+      "n": 421
+    },
+    {
+      "band": "135-180\u00b0",
+      "short_run": true,
+      "rate": 0.2620320855614973,
+      "n": 374
+    }
+  ],
   "chain_open_play": {
     "dangerous": {
       "beaten_effect": {
@@ -223,6 +363,15 @@
       "rate_if_beaten": 0.14608076009501186,
       "rate_if_not": 0.096824339329336
     }
+  },
+  "beaten_to_dangerous_plus_depth_lead": {
+    "n": 6187,
+    "odds_ratio": 1.9311685536341694,
+    "ci_low": 1.579448059727406,
+    "ci_high": 2.361212171287951,
+    "p": 1.4005619155746156e-10,
+    "lr": 41.724915585257804,
+    "converged": true
   },
   "passer": {
     "by_group": [

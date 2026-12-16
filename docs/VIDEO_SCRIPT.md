@@ -4,15 +4,14 @@ About 150 spoken words. Times are targets.
 
 | Time | On screen | Voice-over |
 |---|---|---|
-| 0:00 to 0:08 | Title card: "Defensive Attention" | A defender can only guard what they can see. So what happens when a run starts behind their back? |
-| 0:08 to 0:22 | Williams goal clip (`figures/williams_goal.gif`), paused on the "start" freeze, then played | Perth's only goal against Brisbane. Walid Shour is goal side of Williams, but his head, from SkillCorner's pose data, points at the ball. Williams runs behind him. Shour turns only as the ball arrives. Too late. |
-| 0:22 to 0:36 | `figures/blind_side_beaten.png`, bars build left to right | Across 6,329 runs in 20 A-League matches, markers lose goal side on 19 to 27 percent of runs they can see, and 42 percent of runs from directly behind. That's 1.6 times the odds, with controls. |
-| 0:36 to 0:46 | `figures/pose_in_view.png` | Body pose shows the angle is really about sight. Blind-side runners are in the marker's view only 3 to 9 percent of the time. |
-| 0:46 to 0:55 | `figures/blind_side_robustness.png` | It holds for runner speed, for camera-detected defenders only, and in open play. Beaten markers lead to more dangerous runs. |
-| 0:55 to 1:00 | Repo URL and "Code: MIT" | Every number rebuilds from one script. The code is on GitHub. |
+| 0:00 to 0:07 | Title card: "Defensive Attention: what defenders can and can't see" | We usually ask where a defender stands. I asked where they're looking. |
+| 0:07 to 0:17 | `figures/defender_gaze.png` | SkillCorner's body-pose data gives every player a head direction. Defenders watch the ball: three quarters of the time their head is within 30 degrees of it. |
+| 0:17 to 0:31 | Williams goal clip (`figures/williams_goal.gif`) | So a run behind their back is a run they can't see. Perth's only goal: Walid Shour is goal side, head on the ball. Williams runs behind him, and Shour turns only as the ball arrives. |
+| 0:31 to 0:39 | `figures/pose_in_view.png` | Across both pose matches, blind-side runners are in view only 3 to 9 percent of the time. |
+| 0:39 to 0:53 | `figures/blind_side_robustness.png` | Over 20 matches, markers do lose those runners more often. But most of that is position: blind-side runners start closer to level. Control for it and losing sight adds a small extra effect. |
+| 0:53 to 1:00 | Repo URL and "Code: MIT" | Every number rebuilds from one script. The code is on GitHub. |
 
 Notes
 
-- Say "with controls" once, don't explain it. The README covers it.
-- The clip already carries the note that the ball path after the shot is reconstructed. Keep it visible when the clip plays.
-- If time is short, drop the robustness line (0:46 to 0:55) first.
+- The clip already carries the note that the ball path after the shot is reconstructed. Keep it visible while the clip plays.
+- If time is short, cut the in-view line (0:31 to 0:39) first. The clip makes the same point.

@@ -181,15 +181,16 @@ def line_chart(labels, values, title, subtitle, xlabel, reference=None, referenc
     return fig, ax
 
 
-def forest(labels, ors, lows, highs, title, subtitle, note=None):
+def forest(labels, ors, lows, highs, title, subtitle, note=None, highlight=None):
     fig, ax = _figure(title, subtitle, note, size=(7.2, 0.55 * len(labels) + 2.0))
     ax.yaxis.set_major_formatter(matplotlib.ticker.NullFormatter())
     ax.grid(False)
     ax.grid(axis="x", color=RULE, linewidth=0.6)
     y = np.arange(len(labels))[::-1]
     ax.axvline(1, color=INK2, linewidth=1, linestyle=(0, (4, 3)))
-    ax.hlines(y, lows, highs, color=BLUE, linewidth=2)
-    ax.scatter(ors, y, s=64, color=BLUE, edgecolor="white", linewidth=2, zorder=3)
+    cols = [BLUE if (highlight is None or h) else "#9a9a9a" for h in (highlight or [True] * len(labels))]
+    ax.hlines(y, lows, highs, color=cols, linewidth=2)
+    ax.scatter(ors, y, s=64, color=cols, edgecolor="white", linewidth=2, zorder=3)
     for yi, o, h in zip(y, ors, highs):
         ax.text(h + 0.03, yi, f"{o:.2f}", va="center", fontsize=10, color=INK)
     ax.set_yticks(y, labels)
