@@ -29,8 +29,6 @@ Positioning analysis usually asks where a defender stands. This project asks **w
 
 ### 1. Defenders watch the ball
 
-![Defender gaze](figures/defender_gaze.png)
-
 76% of defender heads point within 30° of the ball, and only 2% more than 90° away.
 
 ### 2. Blind-side runners are out of sight
@@ -41,17 +39,11 @@ The tracking blind-side angle agrees with the pose angle almost perfectly (r = 0
 
 ### 3. Defenders glance at nearby attackers
 
-![Head lean](figures/head_lean_distance.png)
-
-The lean toward attackers falls steadily with distance. It is stronger inside the box (51% vs 42%) and when the attacker has the ball (55%).
+Within 3 m, 53% of heads lean toward the attacker; at 20 to 30 m, 40%. The lean is stronger inside the box (51% vs 42%) and when the attacker has the ball (55%).
 
 ### 4. Does the blind spot cost them?
 
-![Beaten rate by blind-side angle](figures/blind_side_beaten.png)
-
-Raw rates say yes. With the usual controls, blind side gives 1.62× the odds, and that holds with runner speed, camera-detected markers only, and open play only.
-
-![Robustness](figures/blind_side_robustness.png)
+Raw rates say yes: markers lose goal side on 42% of runs from directly behind, against 19 to 27% of runs they can see. With the usual controls, blind side gives 1.62× the odds, and that holds with runner speed, camera-detected markers only, and open play only.
 
 But blind-side runners also start **closer to level**. At the same distance, a runner behind the marker's back tends to be off to the side, so the marker's depth lead is smaller (median 2.0 m at 135 to 180° vs 3.5 m at 45 to 90°), and a small lead is easier to lose. With the depth lead controlled:
 
