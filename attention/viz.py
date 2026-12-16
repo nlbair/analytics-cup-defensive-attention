@@ -39,6 +39,15 @@ def _pitch(ax, L, W, goal_x, s):
     ax.add_patch(patches.Rectangle((goal_x if s > 0 else goal_x - 2, -3.66), 2, 7.32, facecolor="white", edgecolor="black", lw=2, hatch="///", alpha=0.9, zorder=2))
 
 
+def _name(ax, x, y, gap, right, text, color):
+    if x > right:
+        return
+    if x + gap + 0.75 * len(text) > right:
+        ax.text(x + 1.0, y - 3.4, text, ha="right", fontsize=13, weight="bold", color=color, zorder=8, clip_on=True)
+    else:
+        ax.text(x + gap, y, text, ha="left", fontsize=13, weight="bold", color=color, zorder=8, clip_on=True)
+
+
 def render_goal_clip(match_id, run, shot_frame, out_path, view, title, goal_label, target_y=-2.0,
                      reconstruct_frames=5, lead_frames=30, start_hold=20, shot_hold=8, end_hold=25):
     ro = data.roster(match_id)
@@ -93,9 +102,9 @@ def render_goal_clip(match_id, run, shot_frame, out_path, view, title, goal_labe
             ax.plot([b[0] for b in trail], [b[1] for b in trail], color="black", lw=1.2, alpha=0.6, zorder=4)
         rx, ry = g.at[runner, "x"], g.at[runner, "y"]
         ax.scatter([mx], [my], c="crimson", s=380, edgecolors="black", linewidths=2.5, zorder=7)
-        ax.text(mx + 1.5, my + 1.4, ro.name[marker], ha="left", fontsize=13, weight="bold", color="crimson", zorder=8)
+        _name(ax, mx, my + 1.4, 1.5, cx + half, ro.name[marker], "crimson")
         ax.scatter([rx], [ry], c="gold", s=420, edgecolors="black", linewidths=2.5, zorder=7)
-        ax.text(rx + 1.6, ry + 0.8, ro.name[runner], ha="left", fontsize=13, weight="bold", zorder=8)
+        _name(ax, rx, ry + 0.8, 1.6, cx + half, ro.name[runner], "black")
         if ball.get(f) is not None:
             ax.scatter([ball[f][0]], [ball[f][1]], c="white", edgecolors="black", linewidths=2, s=170, zorder=9)
             ax.text(ball[f][0] + 1.2, ball[f][1] + 1.0, "ball", fontsize=10, zorder=9)
