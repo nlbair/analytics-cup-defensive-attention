@@ -22,8 +22,8 @@ done.append(viz.save(fig, C.FIG_DIR / "defender_gaze.png"))
 rows = p["in_view_by_band"]
 fig, ax = viz.bar_chart(
     [r["band"] for r in rows], [r["rate"] for r in rows], [r["band"] in BLIND for r in rows],
-    "So blind-side runners are out of sight",
-    f"Share of runs where the runner is within 60° of where the marker's head points ({p['runs_with_marker_head']:,} runs)",
+    "Blind-side runners are out of the marker's view",
+    f"Share of runs in each band with the runner within 60° of the marker's head ({p['runs_with_marker_head']:,} runs)",
     "angle at the marker between ball and runner, at the start of the run",
     note=f"Body pose, 2 matches. The tracking angle matches the pose angle (r = {p['tracking_vs_pose_angle_corr']:.3f}), so it can stand in for pose on all 20 matches.",
     ns=[r["n"] for r in rows], ymax=1.05)
